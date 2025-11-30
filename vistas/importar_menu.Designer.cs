@@ -33,16 +33,16 @@
             button2 = new Button();
             label2 = new Label();
             panel1 = new Panel();
+            button3 = new Button();
+            button1 = new Button();
             label1 = new Label();
-            btn_imp_bd_matriz = new Button();
-            btn_imp_ext_bd = new Button();
+            btn_llevar_Datos_matriz = new Button();
+            btn_llevar_datos_extracto = new Button();
             panel2 = new Panel();
             panel4 = new Panel();
             dtgv_extracto = new DataGridView();
             panel3 = new Panel();
             dtgv_matriz = new DataGridView();
-            button1 = new Button();
-            button3 = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel4.SuspendLayout();
@@ -68,7 +68,7 @@
             Seleccionar.TabIndex = 1;
             Seleccionar.Text = "Seleccionar Matriz";
             Seleccionar.UseVisualStyleBackColor = true;
-            Seleccionar.Click += Seleccionar_Click;
+            Seleccionar.Click += Seleccionar_matriz;
             // 
             // button2
             // 
@@ -78,7 +78,7 @@
             button2.TabIndex = 4;
             button2.Text = "Seleccionar Extracto";
             button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            button2.Click += Seleccionar_extracto;
             // 
             // label2
             // 
@@ -95,9 +95,9 @@
             panel1.Controls.Add(button1);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(lbl_1);
-            panel1.Controls.Add(btn_imp_bd_matriz);
+            panel1.Controls.Add(btn_llevar_Datos_matriz);
             panel1.Controls.Add(Seleccionar);
-            panel1.Controls.Add(btn_imp_ext_bd);
+            panel1.Controls.Add(btn_llevar_datos_extracto);
             panel1.Controls.Add(button2);
             panel1.Controls.Add(label2);
             panel1.Dock = DockStyle.Top;
@@ -105,6 +105,26 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1201, 95);
             panel1.TabIndex = 6;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(1082, 58);
+            button3.Name = "button3";
+            button3.Size = new Size(94, 29);
+            button3.TabIndex = 7;
+            button3.Text = "Revertir Imp.";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(465, 58);
+            button1.Name = "button1";
+            button1.Size = new Size(90, 29);
+            button1.TabIndex = 7;
+            button1.Text = "Revertir Imp.";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // label1
             // 
@@ -116,25 +136,25 @@
             label1.TabIndex = 6;
             label1.Text = "REGISTRO DE IMPORTACION DE DATOS";
             // 
-            // btn_imp_bd_matriz
+            // btn_llevar_Datos_matriz
             // 
-            btn_imp_bd_matriz.Location = new Point(317, 58);
-            btn_imp_bd_matriz.Name = "btn_imp_bd_matriz";
-            btn_imp_bd_matriz.Size = new Size(142, 29);
-            btn_imp_bd_matriz.TabIndex = 1;
-            btn_imp_bd_matriz.Text = "Exportar a la BD";
-            btn_imp_bd_matriz.UseVisualStyleBackColor = true;
-            btn_imp_bd_matriz.Click += Seleccionar_Click;
+            btn_llevar_Datos_matriz.Location = new Point(317, 58);
+            btn_llevar_Datos_matriz.Name = "btn_llevar_Datos_matriz";
+            btn_llevar_Datos_matriz.Size = new Size(142, 29);
+            btn_llevar_Datos_matriz.TabIndex = 1;
+            btn_llevar_Datos_matriz.Text = "Exportar a la BD";
+            btn_llevar_Datos_matriz.UseVisualStyleBackColor = true;
+            btn_llevar_Datos_matriz.Click += btn_llevar_Datos_matriz_Click;
             // 
-            // btn_imp_ext_bd
+            // btn_llevar_datos_extracto
             // 
-            btn_imp_ext_bd.Location = new Point(951, 58);
-            btn_imp_ext_bd.Name = "btn_imp_ext_bd";
-            btn_imp_ext_bd.Size = new Size(125, 29);
-            btn_imp_ext_bd.TabIndex = 4;
-            btn_imp_ext_bd.Text = "Exportar a la BD";
-            btn_imp_ext_bd.UseVisualStyleBackColor = true;
-            btn_imp_ext_bd.Click += button2_Click;
+            btn_llevar_datos_extracto.Location = new Point(951, 58);
+            btn_llevar_datos_extracto.Name = "btn_llevar_datos_extracto";
+            btn_llevar_datos_extracto.Size = new Size(125, 29);
+            btn_llevar_datos_extracto.TabIndex = 4;
+            btn_llevar_datos_extracto.Text = "Exportar a la BD";
+            btn_llevar_datos_extracto.UseVisualStyleBackColor = true;
+            btn_llevar_datos_extracto.Click += btn_llevar_datos_extracto_Click;
             // 
             // panel2
             // 
@@ -184,24 +204,6 @@
             dtgv_matriz.Size = new Size(600, 629);
             dtgv_matriz.TabIndex = 0;
             // 
-            // button1
-            // 
-            button1.Location = new Point(465, 58);
-            button1.Name = "button1";
-            button1.Size = new Size(90, 29);
-            button1.TabIndex = 7;
-            button1.Text = "Revertir Imp.";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(1082, 58);
-            button3.Name = "button3";
-            button3.Size = new Size(94, 29);
-            button3.TabIndex = 7;
-            button3.Text = "Revertir Imp.";
-            button3.UseVisualStyleBackColor = true;
-            // 
             // importar_menu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -233,8 +235,8 @@
         private Panel panel3;
         private DataGridView dtgv_extracto;
         private DataGridView dtgv_matriz;
-        private Button btn_imp_bd_matriz;
-        private Button btn_imp_ext_bd;
+        private Button btn_llevar_Datos_matriz;
+        private Button btn_llevar_datos_extracto;
         private Button button3;
         private Button button1;
     }

@@ -1,0 +1,545 @@
+// API Y EJEMPLOS DE USO - IMPORTAR_MENU.CS
+// =========================================
+
+/*
+ * TABLA DE CONTENIDOS
+ * 1. Interfaces Públicas
+ * 2. Clases DTO
+ * 3. Enums
+ * 4. Métodos de Extensión
+ * 5. Ejemplos de Uso
+ * 6. Casos de Error
+ */
+
+// ==========================================
+// 1. INTERFACES PÚBLICAS
+// ==========================================
+
+/*
+ * IImportacionService
+ * ===================
+ * 
+ * Define el contrato para servicios de importación.
+ * Permite agregar nuevos tipos de importación fácilmente.
+ * 
+ * MÉTODOS:
+ * --------
+ * Task<ResultadoImportacion> ImportarDatosAsync(DataTable datos)
+ *   - Importa datos de forma asincrónica
+ *   - Parámetro: DataTable con los datos a importar
+ *   - Retorna: Información detallada del resultado
+ * 
+ * bool RevertirUltimaImportacion()
+ *   - Revierte la última importación realizada
+ *   - Retorna: true si se revirtió, false si no hay nada que revertir
+ * 
+ * IMPLEMENTADORES:
+ * ----------------
+ * - PagosImportacionService
+ * - ExtractoImportacionService
+ * 
+ * EJEMPLO:
+ * --------
+ * IImportacionService servicio = new PagosImportacionService();
+ * var resultado = await servicio.ImportarDatosAsync(datos);
+ */
+
+// ==========================================
+// 2. CLASES DTO (Data Transfer Objects)
+// ==========================================
+
+/*
+ * ResultadoImportacion
+ * ====================
+ * Encapsula el resultado de una importación
+ * 
+ * PROPIEDADES:
+ * -----------
+ * bool Exitoso
+ *   - Indica si la operación fue exitosa
+ * 
+ * string Mensaje
+ *   - Mensaje descriptivo del resultado
+ *   - Incluye estadísticas
+ * 
+ * int RegistrosInsertados
+ *   - Cantidad de registros nuevos insertados
+ * 
+ * int RegistrosDuplicados
+ *   - Cantidad de registros duplicados encontrados
+ * 
+ * int RegistrosConError
+ *   - Cantidad de registros que causaron error
+ * 
+ * EJEMPLO:
+ * --------
+ * var resultado = await servicio.ImportarDatosAsync(datos);
+ * if (resultado.Exitoso)
+ * {
+ *     Console.WriteLine($"Insertados: {resultado.RegistrosInsertados}");
+ *     Console.WriteLine($"Duplicados: {resultado.RegistrosDuplicados}");
+ *     Console.WriteLine($"Errores: {resultado.RegistrosConError}");
+ *     MessageBox.Show(resultado.Mensaje);
+ * }
+ */
+
+/*
+ * DatosPago
+ * =========
+ * DTO para datos de Pagos (Matriz)
+ * 
+ * PROPIEDADES:
+ * -----------
+ * int Nro - Número secuencial
+ * string Usuario - Usuario que cargó el registro
+ * string NroFactura - Número de factura
+ * string FechaFactura - Fecha de la factura
+ * string RefBancaria - Referencia bancaria
+ * string Carnet - Número de carnet
+ * string Nombres - Nombres completos
+ * string CodPago - Código de pago
+ * string Detalle - Detalle de pago
+ * decimal MontoTotal - Monto total
+ * string Objeto - Objeto del pago
+ * decimal Volteos - Volteos aplicados
+ * decimal MontoSiscoin - Monto en Siscoin
+ * decimal MontoExtracto - Monto en extracto
+ * decimal DiferenciaMonto - Diferencia de monto
+ * string Observacion - Observaciones
+ * 
+ * EJEMPLO:
+ * --------
+ * var pago = new DatosPago
+ * {
+ *     Nro = 1,
+ *     Usuario = "admin",
+ *     NroFactura = "FAC-001",
+ *     Nombres = "Juan Pérez",
+ *     MontoTotal = 1000.00m
+ * };
+ */
+
+/*
+ * DatosExtracto
+ * ==============
+ * DTO para datos de Extracto
+ * 
+ * PROPIEDADES:
+ * -----------
+ * int Codigo - Código de cliente
+ * DateTime Fecha - Fecha del movimiento
+ * long Transaccion - ID de transacción
+ * decimal Monto - Monto del movimiento
+ * string Sede - Sede de origen
+ * string Detalle - Detalle del movimiento
+ * 
+ * EJEMPLO:
+ * --------
+ * var extracto = new DatosExtracto
+ * {
+ *     Codigo = 1001,
+ *     Transaccion = 1234567890,
+ *     Monto = 500.00m,
+ *     Sede = "Sucursal A"
+ * };
+ */
+
+// ==========================================
+// 3. ENUMS
+// ==========================================
+
+/*
+ * TipoImportacion
+ * ===============
+ * Define los tipos de importación disponibles
+ * 
+ * VALORES:
+ * -------
+ * Matriz - Importación de datos de Pagos
+ * Extracto - Importación de datos de Extracto
+ * 
+ * EJEMPLO:
+ * --------
+ * TipoImportacion tipo = TipoImportacion.Matriz;
+ * if (tipo == TipoImportacion.Matriz)
+ * {
+ *     // Procesar como matriz
+ * }
+ */
+
+// ==========================================
+// 4. MÉTODOS DE EXTENSIÓN
+// ==========================================
+
+/*
+ * DataRowExtensions
+ * =================
+ * Métodos de extensión seguros para DataRow
+ * 
+ * MÉTODOS:
+ * --------
+ * int ObtenerInt(this DataRow row, string columna)
+ *   - Convierte columna a int de forma segura
+ *   - Retorna 0 si hay error o valor inválido
+ * 
+ * long ObtenerLong(this DataRow row, string columna)
+ *   - Convierte columna a long de forma segura
+ *   - Retorna 0 si hay error o valor inválido
+ * 
+ * decimal ObtenerDecimal(this DataRow row, string columna)
+ *   - Convierte columna a decimal de forma segura
+ *   - Retorna 0 si hay error o valor inválido
+ *   - Útil para montos y valores monetarios
+ * 
+ * string ObtenerString(this DataRow row, string columna)
+ *   - Obtiene columna como string de forma segura
+ *   - Trimea espacios en blanco
+ *   - Retorna "" (vacío) si hay error
+ * 
+ * DateTime ObtenerDateTime(this DataRow row, string columna)
+ *   - Convierte columna a DateTime de forma segura
+ *   - Retorna DateTime.Now si hay error
+ * 
+ * EJEMPLOS:
+ * --------
+ * int nro = row.ObtenerInt("nro");
+ * decimal monto = row.ObtenerDecimal("monto_total");
+ * string nombre = row.ObtenerString("nombres");
+ * DateTime fecha = row.ObtenerDateTime("fecha");
+ * long transaccion = row.ObtenerLong("transaccion");
+ */
+
+// ==========================================
+// 5. EJEMPLOS DE USO
+// ==========================================
+
+/*
+ * EJEMPLO 1: Importar Matriz Completa
+ * ====================================
+ * 
+ * Flujo: Usuario carga Excel -> Sistema valida -> Inserta en BD
+ * 
+ * CÓDIGO:
+ * -------
+ */
+
+public class EjemploImportarMatriz
+{
+    public async void ImportarMatriz()
+    {
+        var servicio = new PagosImportacionService();
+        var dataTable = new DataTable();
+        
+        // Cargar datos desde Excel
+        // ... código de carga ...
+        
+        // Importar de forma asincrónica
+        var resultado = await servicio.ImportarDatosAsync(dataTable);
+        
+        // Mostrar resultado
+        if (resultado.Exitoso)
+        {
+            MessageBox.Show(resultado.Mensaje, "Éxito", 
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        else
+        {
+            MessageBox.Show(resultado.Mensaje, "Error", 
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+}
+
+/*
+ * EJEMPLO 2: Verificar Duplicados
+ * ===============================
+ * 
+ * Verificar si un registro ya existe antes de insertar
+ * 
+ * CÓDIGO:
+ * -------
+ */
+
+public class EjemploVerificarDuplicados
+{
+    public void VerificarDuplicados()
+    {
+        string nroFactura = "FAC-001";
+        string codPago = "PAG-001";
+        
+        // Verificar si ya existe
+        bool existe = DatabaseService.ExisteRegistro(
+            "pagos", 
+            "nro_factura = @nro_factura AND cod_pago = @cod_pago",
+            ("@nro_factura", nroFactura),
+            ("@cod_pago", codPago)
+        );
+        
+        if (existe)
+        {
+            MessageBox.Show("Este registro ya existe", "Aviso", 
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        else
+        {
+            MessageBox.Show("Es un registro nuevo", "Info", 
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}
+
+/*
+ * EJEMPLO 3: Usar Métodos de Extensión
+ * ====================================
+ * 
+ * Extraer datos de forma segura desde DataRow
+ * 
+ * CÓDIGO:
+ * -------
+ */
+
+public class EjemploExtensionMethods
+{
+    public void ExtraerDatos(DataRow row)
+    {
+        // Extraer de forma segura
+        int nro = row.ObtenerInt("nro");
+        string nombres = row.ObtenerString("nombres");
+        decimal monto = row.ObtenerDecimal("monto_total");
+        DateTime fecha = row.ObtenerDateTime("fecha_factura");
+        
+        // Usar datos
+        Console.WriteLine($"Registro #{nro}: {nombres} - {monto} - {fecha}");
+    }
+}
+
+/*
+ * EJEMPLO 4: Manejo de Errores
+ * ===========================
+ * 
+ * Capturar y mostrar errores apropiadamente
+ * 
+ * CÓDIGO:
+ * -------
+ */
+
+public class EjemploManeoErrores
+{
+    public async void ImportarConManeoErrores()
+    {
+        try
+        {
+            var servicio = new PagosImportacionService();
+            var datos = CargarDatos(); // Puede fallar
+            
+            if (datos == null || datos.Rows.Count == 0)
+            {
+                MessageBox.Show("No hay datos para importar", "Advertencia");
+                return;
+            }
+            
+            var resultado = await servicio.ImportarDatosAsync(datos);
+            
+            // Mostrar resultado detallado
+            string mensaje = $@"
+Importación Completada
+Insertados: {resultado.RegistrosInsertados}
+Duplicados: {resultado.RegistrosDuplicados}
+Errores: {resultado.RegistrosConError}";
+            
+            MessageBox.Show(mensaje);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Error: {ex.Message}", "Error", 
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+    
+    private DataTable CargarDatos()
+    {
+        // Implementar carga de datos
+        return new DataTable();
+    }
+}
+
+/*
+ * EJEMPLO 5: Revertion de Importación
+ * ===================================
+ * 
+ * Deshacer la última importación
+ * 
+ * CÓDIGO:
+ * -------
+ */
+
+public class EjemploRevertir
+{
+    public void RevertirUltimaImportacion()
+    {
+        var servicio = new PagosImportacionService();
+        
+        var resultado = MessageBox.Show(
+            "¿Desea revertir la última importación?",
+            "Confirmación",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+        );
+        
+        if (resultado == DialogResult.Yes)
+        {
+            bool revertido = servicio.RevertirUltimaImportacion();
+            
+            if (revertido)
+            {
+                MessageBox.Show("Importación revertida correctamente");
+            }
+            else
+            {
+                MessageBox.Show("No hay importaciones para revertir");
+            }
+        }
+    }
+}
+
+// ==========================================
+// 6. CASOS DE ERROR Y MANEJO
+// ==========================================
+
+/*
+ * ERROR 1: Archivo no seleccionado
+ * ================================
+ * 
+ * SÍNTOMA: ImportarExcel retorna null
+ * SOLUCIÓN: Validar con if (datos != null)
+ * 
+ * CÓDIGO:
+ * -------
+ * var datos = excelService.ImportarExcel();
+ * if (datos == null)
+ * {
+ *     MessageBox.Show("Operación cancelada");
+ *     return;
+ * }
+ */
+
+/*
+ * ERROR 2: Datos inválidos
+ * =======================
+ * 
+ * SÍNTOMA: Conversiones fallan (ToInt32, ToDecimal, etc)
+ * SOLUCIÓN: Usar métodos de extensión ObtenerXxx
+ * 
+ * CÓDIGO MALO:
+ * -----------
+ * int nro = Convert.ToInt32(row["nro"]); // Puede lanzar excepción
+ * 
+ * CÓDIGO BUENO:
+ * -----------
+ * int nro = row.ObtenerInt("nro"); // Retorna 0 si hay error
+ */
+
+/*
+ * ERROR 3: Duplicados insertos
+ * ===========================
+ * 
+ * SÍNTOMA: Mismo registro se inserta múltiples veces
+ * SOLUCIÓN: Verificar existencia antes de insertar
+ * 
+ * CÓDIGO:
+ * -------
+ * if (!DatabaseService.ExisteRegistro(tabla, condicion, parametros))
+ * {
+ *     // Insertar solo si no existe
+ *     InsertarRegistro();
+ * }
+ */
+
+/*
+ * ERROR 4: Caracteres especiales corrupen datos
+ * ============================================
+ * 
+ * SÍNTOMA: Caracteres raros en BD
+ * SOLUCIÓN: SanitizarDataTable limpia automáticamente
+ * 
+ * LIMPIEZA AUTOMÁTICA DE:
+ * ----------------------
+ * - Caracteres nulos (\0)
+ * - Tabs (\t)
+ * - Saltos de línea (\r, \n)
+ * - Caracteres de control
+ * - Espacios en blanco al inicio/final
+ */
+
+/*
+ * ERROR 5: DataGridView congelado durante importación
+ * ==================================================
+ * 
+ * SÍNTOMA: UI no responde mientras importa
+ * SOLUCIÓN: Usar async/await
+ * 
+ * CÓDIGO:
+ * -------
+ * private async void btn_llevar_Datos_matriz_Click(object sender, EventArgs e)
+ * {
+ *     await ExportarMatrizAsync(); // No bloquea UI
+ * }
+ */
+
+/*
+ * ERROR 6: Desconexión a Base de Datos
+ * ===================================
+ * 
+ * SÍNTOMA: "Connection timeout" o "Server unreachable"
+ * CAUSAS:
+ * ------
+ * - PostgreSQL no está ejecutándose
+ * - Contraseña incorrecta
+ * - Host o puerto incorrecto
+ * - Red no disponible
+ * 
+ * VERIFICAR:
+ * ---------
+ * - ConnectionString en DatabaseService.cs es correcto
+ * - PostgreSQL está ejecutándose
+ * - Credenciales son válidas
+ * - Nombre de BD es correcto
+ */
+
+// ==========================================
+// RESUMEN RÁPIDO
+// ==========================================
+
+/*
+ * FLUJO TÍPICO:
+ * 
+ * 1. Usuario hace clic "Seleccionar Matriz"
+ *    ??> Abre diálogo para elegir Excel
+ * 
+ * 2. Usuario selecciona archivo
+ *    ??> ImportacionDeExcel.ImportarExcel() carga y sanitiza
+ * 
+ * 3. Datos aparecen en DataGridView
+ *    ??> Columnas se ajustan automáticamente
+ * 
+ * 4. Usuario hace clic "Exportar a la BD"
+ *    ??> PagosImportacionService.ImportarDatosAsync() procesa
+ * 
+ * 5. Para cada fila:
+ *    ??> Verificar si es duplicado
+ *    ??> Si es nuevo, insertar en BD
+ *    ??> Contar resultado
+ * 
+ * 6. Mostrar reporte final
+ *    ??> Insertados: X
+ *    ??> Duplicados: Y
+ *    ??> Errores: Z
+ * 
+ * TODA LA OPERACIÓN:
+ * - ? Es asincrónica (no bloquea UI)
+ * - ? Tiene manejo de errores
+ * - ? Valida datos antes de insertar
+ * - ? Detecta duplicados
+ * - ? Limpia caracteres especiales
+ * - ? Convierte tipos de datos de forma segura
+ */

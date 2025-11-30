@@ -1,0 +1,293 @@
+// GUÍA DE PRUEBAS PARA IMPORTAR_MENU.CS
+// ======================================
+
+/*
+ * CASOS DE PRUEBA RECOMENDADOS
+ * 
+ * 1. PRUEBA BÁSICA - IMPORTAR MATRIZ
+ *    ? Seleccionar archivo Excel válido con datos de Pagos
+ *    ? Verificar que los datos aparecen en dtgv_matriz
+ *    ? Hacer clic en "Exportar a la BD"
+ *    ? Esperar reporte con registros insertados
+ *    ? Verificar en BD que los datos se insertaron
+ * 
+ * 2. PRUEBA - DETECTAR DUPLICADOS
+ *    ? Importar el mismo archivo dos veces
+ *    ? Primera vez: X registros insertados
+ *    ? Segunda vez: 0 insertados, X duplicados
+ *    ? Verificar que BD tiene exactamente X registros
+ * 
+ * 3. PRUEBA - DATOS CORRUPTOS
+ *    ? Archivo con caracteres especiales
+ *    ? Archivo con filas vacías
+ *    ? Archivo con decimales inválidos
+ *    ? Verificar que se limpian automáticamente
+ * 
+ * 4. PRUEBA - EXTRACTO
+ *    ? Seleccionar archivo Excel válido de Extracto
+ *    ? Verificar que aparece en dtgv_extracto
+ *    ? Hacer clic en "Exportar a la BD"
+ *    ? Verificar en tabla 'mi_tabla'
+ * 
+ * 5. PRUEBA - ARCHIVO VACÍO
+ *    ? Seleccionar archivo sin datos
+ *    ? Debe mostrar advertencia
+ *    ? No debe intentar importar
+ * 
+ * 6. PRUEBA - ARCHIVO INVÁLIDO
+ *    ? Intentar abrir archivo que no es Excel
+ *    ? Debe mostrar error apropiado
+ *    ? No debe romper la aplicación
+ * 
+ * 7. PRUEBA - INTERFAZ RESPONSIVA
+ *    ? Durante importación, botones deben estar deshabilitados
+ *    ? No se puede hacer clic múltiple
+ *    ? UI no debe congelarse
+ * 
+ * 8. PRUEBA - REPORTE FINAL
+ *    ? Mensaje debe mostrar:
+ *      - Total de registros insertados
+ *      - Total de registros duplicados
+ *      - Total de registros con error
+ *    ? Las cifras deben sumar total de filas
+ * 
+ * 9. PRUEBA - COLUMNAS AJUSTADAS
+ *    ? Al cargar datos, columnas se ajustan automáticamente
+ *    ? Todos los datos son visibles
+ * 
+ * 10. PRUEBA - REVERSIÓN (Infraestructura)
+ *     ? Botón "Revertir Imp." está disponible
+ *     ? Al hacer clic muestra confirmación
+ *     ? Luego ejecuta reversión
+ * 
+ */
+
+// CLASE DE PRUEBA UNITARIA
+// =======================
+
+/*
+[TestClass]
+public class ImportarMenuTests
+{
+    private importar_menu _importarMenu;
+    private PagosImportacionService _pagosService;
+    private ExtractoImportacionService _extractoService;
+
+    [TestInitialize]
+    public void SetUp()
+    {
+        _importarMenu = new importar_menu();
+        _pagosService = new PagosImportacionService();
+        _extractoService = new ExtractoImportacionService();
+    }
+
+    [TestMethod]
+    public void ObtenerInt_ValorValido_RetornaInt()
+    {
+        // Arrange
+        DataTable dt = new DataTable();
+        dt.Columns.Add("numero", typeof(object));
+        DataRow row = dt.NewRow();
+        row["numero"] = "42";
+        dt.Rows.Add(row);
+
+        // Act
+        int resultado = row.ObtenerInt("numero");
+
+        // Assert
+        Assert.AreEqual(42, resultado);
+    }
+
+    [TestMethod]
+    public void ObtenerInt_ValorInvalido_RetornaZero()
+    {
+        // Arrange
+        DataTable dt = new DataTable();
+        dt.Columns.Add("numero", typeof(object));
+        DataRow row = dt.NewRow();
+        row["numero"] = "no es número";
+        dt.Rows.Add(row);
+
+        // Act
+        int resultado = row.ObtenerInt("numero");
+
+        // Assert
+        Assert.AreEqual(0, resultado);
+    }
+
+    [TestMethod]
+    public void ObtenerDecimal_ConDosDecimales_ConvierteCorrectamente()
+    {
+        // Arrange
+        DataTable dt = new DataTable();
+        dt.Columns.Add("monto", typeof(object));
+        DataRow row = dt.NewRow();
+        row["monto"] = "123.45";
+        dt.Rows.Add(row);
+
+        // Act
+        decimal resultado = row.ObtenerDecimal("monto");
+
+        // Assert
+        Assert.AreEqual(123.45m, resultado);
+    }
+
+    [TestMethod]
+    public void ObtenerString_ConEspacios_EliminaEspacios()
+    {
+        // Arrange
+        DataTable dt = new DataTable();
+        dt.Columns.Add("texto", typeof(object));
+        DataRow row = dt.NewRow();
+        row["texto"] = "  hola mundo  ";
+        dt.Rows.Add(row);
+
+        // Act
+        string resultado = row.ObtenerString("texto");
+
+        // Assert
+        Assert.AreEqual("hola mundo", resultado);
+    }
+
+    [TestMethod]
+    public async Task ImportarDatos_MatrizValida_InsertaCorrectamente()
+    {
+        // Arrange
+        DataTable datos = CrearTablaMatrizPrueba();
+
+        // Act
+        var resultado = await _pagosService.ImportarDatosAsync(datos);
+
+        // Assert
+        Assert.IsTrue(resultado.Exitoso);
+        Assert.IsTrue(resultado.RegistrosInsertados > 0);
+    }
+
+    private DataTable CrearTablaMatrizPrueba()
+    {
+        DataTable dt = new DataTable();
+        dt.Columns.Add("nro");
+        dt.Columns.Add("usuario");
+        dt.Columns.Add("nro_factura");
+        dt.Columns.Add("fecha_factura");
+        dt.Columns.Add("ref_bancaria");
+        dt.Columns.Add("carnet");
+        dt.Columns.Add("nombres");
+        dt.Columns.Add("cod_pago");
+        dt.Columns.Add("detalle");
+        dt.Columns.Add("monto_total");
+        dt.Columns.Add("objeto");
+        dt.Columns.Add("volteos");
+        dt.Columns.Add("monto_siscoin");
+        dt.Columns.Add("monto_extracto");
+        dt.Columns.Add("diferencia_monto");
+        dt.Columns.Add("observacion");
+
+        DataRow row = dt.NewRow();
+        row["nro"] = "1";
+        row["usuario"] = "admin";
+        row["nro_factura"] = "FAC-001";
+        row["fecha_factura"] = "2024-01-15";
+        row["ref_bancaria"] = "REF-123";
+        row["carnet"] = "123456789";
+        row["nombres"] = "Juan Pérez";
+        row["cod_pago"] = "PAG-001";
+        row["detalle"] = "Pago de servicios";
+        row["monto_total"] = "1000.00";
+        row["objeto"] = "Servicio A";
+        row["volteos"] = "0.00";
+        row["monto_siscoin"] = "950.00";
+        row["monto_extracto"] = "950.00";
+        row["diferencia_monto"] = "0.00";
+        row["observacion"] = "Sin observaciones";
+        
+        dt.Rows.Add(row);
+        return dt;
+    }
+
+    [TestMethod]
+    public void SanitizarDataTable_ConFilasVacias_LasElimina()
+    {
+        // Esta prueba sería para un método privado
+        // Requeriría hacerlo interno o usar Reflection
+    }
+}
+
+*/
+
+// DATOS DE PRUEBA - ARCHIVO MATRIZ
+// ================================
+
+/*
+nro | usuario | nro_factura | fecha_factura | ref_bancaria | carnet    | nombres     | cod_pago | detalle   | monto_total | objeto      | volteos | monto_siscoin | monto_extracto | diferencia_monto | observacion
+----|---------|-------------|---------------|--------------|-----------|-------------|----------|-----------|-------------|-------------|---------|---------------|----------------|-----------------|----------------
+1   | admin   | FAC-001     | 2024-01-15    | REF-001      | 123456789 | Juan Pérez  | PAG-001  | Pago 1    | 1000.00     | Servicio A  | 0       | 950.00        | 950.00         | 0               | -
+2   | admin   | FAC-002     | 2024-01-16    | REF-002      | 987654321 | María López | PAG-002  | Pago 2    | 2000.00     | Servicio B  | 0       | 1900.00       | 1900.00        | 0               | -
+3   | admin   | FAC-003     | 2024-01-17    | REF-003      | 555555555 | Carlos Ruiz | PAG-003  | Pago 3    | 1500.00     | Servicio C  | 0       | 1425.00       | 1425.00        | 0               | -
+
+*/
+
+// DATOS DE PRUEBA - ARCHIVO EXTRACTO
+// ==================================
+
+/*
+codigo | fecha      | transaccion | monto    | sede       | detalle
+--------|------------|-------------|----------|------------|--------
+1001   | 2024-01-15 | 1234567890  | 500.00   | Sucursal A | Depósito
+1002   | 2024-01-16 | 1234567891  | 750.00   | Sucursal B | Retiro
+1003   | 2024-01-17 | 1234567892  | 1000.00  | Sucursal A | Transferencia
+
+*/
+
+// QUERIES SQL PARA VERIFICACIÓN
+// =============================
+
+/*
+-- Ver última importación de Pagos
+SELECT nro_factura, cod_pago, nombres, monto_total, fecha_factura
+FROM pagos
+ORDER BY nro_factura DESC
+LIMIT 10;
+
+-- Ver última importación de Extracto
+SELECT codigo, transaccion, monto, fecha, sede
+FROM mi_tabla
+ORDER BY fecha DESC
+LIMIT 10;
+
+-- Contar registros por usuario
+SELECT usuario, COUNT(*) as total
+FROM pagos
+GROUP BY usuario;
+
+-- Ver duplicados detectados (registros con misma factura y código pago)
+SELECT nro_factura, cod_pago, COUNT(*) as repeticiones
+FROM pagos
+GROUP BY nro_factura, cod_pago
+HAVING COUNT(*) > 1;
+
+*/
+
+// CHECKLIST DE PRUEBA MANUAL
+// ==========================
+
+/*
+? Archivo Excel se carga correctamente
+? Datos aparecen en DataGridView
+? Columnas se ajustan automáticamente
+? Botón "Exportar a la BD" está habilitado
+? UI responde durante importación (async)
+? Botones se deshabilitan durante importación
+? Reporte muestra estadísticas correctas
+? BD contiene exactamente los datos importados
+? Duplicados se detectan en segunda importación
+? Mensajes de error son claros
+? Botón "Revertir" está disponible
+? Caracteres especiales se limpian
+? Filas vacías se omiten
+? Decimales inválidos se convierten a 0
+? Aplicación no presenta memory leaks
+? Aplicación no se congela
+? Manejo de excepciones funciona
+
+*/
