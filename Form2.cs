@@ -150,11 +150,11 @@ namespace WinFormsApp1
                 string sede = hoja.Cells[fila, 5].Text;
                 string detalle = hoja.Cells[fila, 6].Text;
 
-                if (!ExisteRegistro(conn, "mi_tabla", "codigo = @codigo AND transaccion = @transaccion",
+                if (!ExisteRegistro(conn, "extracto", "codigo = @codigo AND transaccion = @transaccion",
                     ("@codigo", codigo), ("@transaccion", transaccion)))
                 {
                     string queryInsert = @"
-                        INSERT INTO mi_tabla (codigo, fecha, transaccion, monto, sede, detalle)
+                        INSERT INTO extracto (codigo, fecha, transaccion, monto, sede, detalle)
                         VALUES (@codigo, @fecha, @transaccion, @monto, @sede, @detalle)";
 
                     EjecutarInsert(conn, queryInsert,
@@ -253,16 +253,10 @@ namespace WinFormsApp1
             AbrirFormularioEnPanel(new Form1());
         }
 
-        private void btn_desconciliaciones_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void button2_Click(object sender, EventArgs e)
         {
             AbrirUserControlEnPanel(new importar_menu());
         }
-
     }
 
 }

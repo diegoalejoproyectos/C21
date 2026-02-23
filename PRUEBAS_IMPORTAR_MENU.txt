@@ -27,7 +27,7 @@
  *    ? Seleccionar archivo Excel válido de Extracto
  *    ? Verificar que aparece en dtgv_extracto
  *    ? Hacer clic en "Exportar a la BD"
- *    ? Verificar en tabla 'mi_tabla'
+ *    ? Verificar en tabla 'extracto'
  * 
  * 5. PRUEBA - ARCHIVO VACÍO
  *    ? Seleccionar archivo sin datos
@@ -251,7 +251,7 @@ LIMIT 10;
 
 -- Ver última importación de Extracto
 SELECT codigo, transaccion, monto, fecha, sede
-FROM mi_tabla
+FROM extracto
 ORDER BY fecha DESC
 LIMIT 10;
 

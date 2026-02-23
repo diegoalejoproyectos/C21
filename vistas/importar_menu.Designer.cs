@@ -43,6 +43,7 @@
             dtgv_extracto = new DataGridView();
             panel3 = new Panel();
             dtgv_matriz = new DataGridView();
+            btn_ver_error = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel4.SuspendLayout();
@@ -72,7 +73,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(790, 58);
+            button2.Location = new Point(759, 58);
             button2.Name = "button2";
             button2.Size = new Size(155, 29);
             button2.TabIndex = 4;
@@ -83,7 +84,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(627, 65);
+            label2.Location = new Point(607, 65);
             label2.Name = "label2";
             label2.Size = new Size(157, 20);
             label2.TabIndex = 3;
@@ -91,6 +92,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(btn_ver_error);
             panel1.Controls.Add(button3);
             panel1.Controls.Add(button1);
             panel1.Controls.Add(label1);
@@ -108,9 +110,9 @@
             // 
             // button3
             // 
-            button3.Location = new Point(1082, 58);
+            button3.Location = new Point(1042, 58);
             button3.Name = "button3";
-            button3.Size = new Size(94, 29);
+            button3.Size = new Size(73, 29);
             button3.TabIndex = 7;
             button3.Text = "Revertir Imp.";
             button3.UseVisualStyleBackColor = true;
@@ -148,7 +150,7 @@
             // 
             // btn_llevar_datos_extracto
             // 
-            btn_llevar_datos_extracto.Location = new Point(951, 58);
+            btn_llevar_datos_extracto.Location = new Point(915, 58);
             btn_llevar_datos_extracto.Name = "btn_llevar_datos_extracto";
             btn_llevar_datos_extracto.Size = new Size(125, 29);
             btn_llevar_datos_extracto.TabIndex = 4;
@@ -204,6 +206,16 @@
             dtgv_matriz.Size = new Size(600, 629);
             dtgv_matriz.TabIndex = 0;
             // 
+            // btn_ver_error
+            // 
+            btn_ver_error.Location = new Point(1121, 58);
+            btn_ver_error.Name = "btn_ver_error";
+            btn_ver_error.Size = new Size(77, 29);
+            btn_ver_error.TabIndex = 8;
+            btn_ver_error.Text = "Ver Error";
+            btn_ver_error.UseVisualStyleBackColor = true;
+            btn_ver_error.Click += btn_ver_error_Click;
+            // 
             // importar_menu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -239,5 +251,6 @@
         private Button btn_llevar_datos_extracto;
         private Button button3;
         private Button button1;
+        private Button btn_ver_error;
     }
 }

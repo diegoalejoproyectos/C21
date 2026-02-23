@@ -141,7 +141,7 @@ private void MostrarProgreso(bool mostrar)
 
 ### Extracto
 ```
-Mismo flujo que Matriz pero con tabla 'mi_tabla'
+Mismo flujo que Matriz pero con tabla 'extracto'
 ```
 
 ---

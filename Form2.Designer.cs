@@ -84,7 +84,6 @@
             btn_desconciliaciones.Text = "   Desconciliaciones";
             btn_desconciliaciones.TextAlign = ContentAlignment.MiddleRight;
             btn_desconciliaciones.UseVisualStyleBackColor = true;
-            btn_desconciliaciones.Click += btn_desconciliaciones_Click;
             // 
             // button2
             // 

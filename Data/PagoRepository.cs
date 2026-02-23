@@ -24,9 +24,9 @@ namespace WinFormsApp1.Data
 SELECT pagos.cod_pago,
        SUM(REPLACE(pagos.monto_total, ',', '.')::numeric) AS total_monto
 FROM public.pagos
-INNER JOIN public.mi_tabla 
-       ON pagos.ref_bancaria = mi_tabla.transaccion::TEXT
-WHERE mi_tabla.codigo = @codigo
+INNER JOIN public.extracto 
+       ON pagos.ref_bancaria = extracto.transaccion::TEXT
+WHERE extracto.codigo = @codigo
 GROUP BY pagos.cod_pago
 
 UNION ALL
@@ -34,9 +34,9 @@ UNION ALL
 SELECT 'TOTAL' AS cod_pago,
        SUM(REPLACE(pagos.monto_total, ',', '.')::numeric) AS total_monto
 FROM public.pagos
-INNER JOIN public.mi_tabla 
-       ON pagos.ref_bancaria = mi_tabla.transaccion::TEXT
-WHERE mi_tabla.codigo = @codigo
+INNER JOIN public.extracto 
+       ON pagos.ref_bancaria = extracto.transaccion::TEXT
+WHERE extracto.codigo = @codigo
 
 ORDER BY cod_pago
 
@@ -84,8 +84,8 @@ ORDER BY cod_pago
             pagos.diferencia_monto,
             REPLACE(REPLACE(pagos.observacion::TEXT, '.', ''), ',', '') AS observacion
         FROM public.pagos
-        INNER JOIN public.mi_tabla ON pagos.ref_bancaria = mi_tabla.transaccion::TEXT
-        WHERE mi_tabla.codigo = @codigo
+        INNER JOIN public.extracto ON pagos.ref_bancaria = extracto.transaccion::TEXT
+        WHERE extracto.codigo = @codigo
         ORDER BY pagos.nro_factura;";
 
             using var conn = new NpgsqlConnection(connStr);
@@ -132,7 +132,7 @@ ORDER BY cod_pago
                        pagos.detalle, pagos.monto_total, pagos.objeto, pagos.volteos,
                        pagos.monto_siscoin, pagos.monto_extracto, pagos.diferencia_monto,pagos.observacion
                 FROM public.pagos
-                INNER JOIN public.mi_tabla ON pagos.ref_bancaria = mi_tabla.transaccion::TEXT
+                INNER JOIN public.extracto ON pagos.ref_bancaria = extracto.transaccion::TEXT
                 ORDER BY pagos.nro_factura";
 
             using var conn = new NpgsqlConnection(connStr);
@@ -178,7 +178,7 @@ ORDER BY cod_pago
 
             string sql = @"
         SELECT fecha, sede, detalle, transaccion, monto  
-        FROM mi_tabla
+        FROM extracto
         WHERE codigo = @codigo
         ORDER BY monto desc;";
 
